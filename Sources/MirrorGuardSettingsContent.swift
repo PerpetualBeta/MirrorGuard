@@ -33,28 +33,11 @@ struct MirrorGuardSettingsContent: View {
             }
         }
 
-        Section("Permissions") {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    Text("Accessibility")
-                    Spacer()
-                    if AXIsProcessTrusted() {
-                        Label("Granted", systemImage: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
-                            .font(.caption)
-                    } else {
-                        Button("Grant Access") {
-                            let opts = [kAXTrustedCheckOptionPrompt.takeRetainedValue(): true] as CFDictionary
-                            AXIsProcessTrustedWithOptions(opts)
-                        }
-                        .font(.caption)
-                    }
-                }
-                Text("MirrorGuard needs Accessibility access to intercept the keyboard shortcut before macOS acts on it.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
+        AccessibilityPermissionSettings(
+            appName: "MirrorGuard",
+            purpose: "intercepts the accidental-mirroring shortcut before macOS acts on it, so it needs the full grant.",
+            caption: "MirrorGuard needs Accessibility access to intercept the keyboard shortcut before macOS acts on it."
+        )
 
         MenuBarVisibilitySettings()
 
